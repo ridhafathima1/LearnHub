@@ -12,3 +12,5 @@ class Entrollment(models.Model)
         on_delete=models.CASCADE
     )
     entrolled_at=models.DateTimeField(auto_now_add=True)
+    def __str__(self):
+        return f"{self.student}-{self.course}"
