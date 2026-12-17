@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>learnhub registration</title>
+    </head>
+    <body>
+        <h2>create an account</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit">register</button>
+        </form>
+    </body>
+</html>
