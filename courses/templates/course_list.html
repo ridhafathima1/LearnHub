@@ -1,7 +1,11 @@
 <h1>WELCOME TO LEARNHUB</h1>
 <H2>Available courses</H2>
 {% for course in courses%}
-<h3>{{course.title}}</h3>
+<h3>
+    <a href="{%url 'course_detail' course.id %}">
+        {{course.title}}
+    </a>
+</h3>
 <p>{{course.description}}</p>
 {% empty %}
 <p>no courses available.</p>
