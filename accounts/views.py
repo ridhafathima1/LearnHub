@@ -1,6 +1,11 @@
 from django.shortcuts import render,redirect
 from django.contrib.auth import authenticate,login,logout
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.decorators import user_passes_test
+def student_required(view_func):
+     return user_passes_test(
+          lambda user:user.groud.filter(name='Student').exists()
+     )(view_func)
 def register(request):
     if request.method=='POST':
         form=UserCreationForm(request.POST)
