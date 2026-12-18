@@ -9,6 +9,7 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
+LOGIN_URL='/accounts/login/'
 SESSION_COOKIE_AGE=1800
 SESSION_SAVE_EVERGY_REQUEST=True
 
