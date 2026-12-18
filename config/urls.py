@@ -23,6 +23,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('courses/',include('courses.urls')),
     path('accounts/',include('accounts.urls')),
+    path('dashboard/',include('dashboard.urls')),
 ]
 if settings.DEBUG:
     urlpatterns+=static(
