@@ -1,4 +1,5 @@
-from django.shortcuts import redirect
+from accounts.views import admin_required
+from django.shortcuts import redirect,render
 from django.contrib.auth.decorators import login_required
 @login_required
 def dashboard_redirect(request):
@@ -11,3 +12,6 @@ def dashboard_redirect(request):
         return redirect('student_dashboard')
     else:
         return redirect('login')
+@admin_required
+def admin_dashboard(request):
+    return render(request,'admin_dashboard.html')
