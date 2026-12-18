@@ -1,4 +1,8 @@
 <h1>WELCOME TO LEARNHUB</h1>
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
 <H2>Available courses</H2>
 {% for course in courses%}
 <h3>
