@@ -11,6 +11,7 @@
     </a>
 </h3>
 <p>{{course.description}}</p>
+<p>Instructor: {{ course.instructor.username }}</p>
 {% empty %}
 <p>no courses available.</p>
 {%endfor%}

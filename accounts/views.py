@@ -4,15 +4,15 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import user_passes_test
 def student_required(view_func):
      return user_passes_test(
-          lambda user:user.groud.filter(name='Student').exists()
+          lambda user:user.groups.filter(name='student').exists()
      )(view_func)
 def instructor_required(view_func):
      return user_passes_test(
-          lambda user:user.groups.filter(name='Instructor').exists()
+          lambda user:user.groups.filter(name='instructor').exists()
      )(view_func)
 def admin_required(view_func):
      return user_passes_test(
-          lambda user:user.groups.filter(name='Admin').exists()
+          lambda user:user.groups.filter(name='admin').exists()
      )(view_func)
 def register(request):
     if request.method=='POST':
@@ -26,6 +26,8 @@ def register(request):
             'form':form
         })
 def user_login(request):
+    error=None
+
     if request.method=='POST':
         username=request.POST.get('username')
         password=request.POST.get('password')
@@ -36,8 +38,12 @@ def user_login(request):
         )
         if user is not None:
             login(request,user)
-            return redirect('course_list')
-    return render(request,'login.html')
+            return redirect('dashboard')
+        else:
+             error="invalid username or password"
+    return render(request,'login.html',{
+         'error':error
+    })
 def user_logout(request):
     logout(request)
     return redirect('login')
