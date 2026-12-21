@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>manage enrollments</title>
+    </head>
+    <body>
+    <h1>manage enrollments</h1>
+    {% for enrollment in enrollments %}
+    <p>
+        {{enrollment.student.username}}-{{enrollment.course.title}}
+    </p>
+    {% empty %}
+    <p>no enrollments found.</p>
+    {% endfor %}
+    </body>
+</html>
