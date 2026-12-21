@@ -9,6 +9,10 @@
         <p>{{course.description}}</p>
         <h3>instructor</h3>
         <p>{{course.instructor}}</p>
+        <form method="POST" action="{% url 'enroll_course' course.id%}">
+            {%csrf_token%}
+            <button type="submit">enroll now</button>
+        </form>
         <a href="{% url 'course_list'%}">back to courses</a>
     </body>
 </html>

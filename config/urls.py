@@ -24,6 +24,8 @@ urlpatterns = [
     path('courses/',include('courses.urls')),
     path('accounts/',include('accounts.urls')),
     path('dashboard/',include('dashboard.urls')),
+    path('enrollments/', include('enrollments.urls')),
+    path('materials/',include('materials.urls')),
 ]
 if settings.DEBUG:
     urlpatterns+=static(
