@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>manage learning materials</title>
+    </head>
+    <body>
+        <h1>manage materials-{{course.title}}</h1>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{formset.management_form}}
+            {% for form in formset %}
+            <div>
+                <h3>material {{forloop. counter}}</h3>
+                {{form.as_p}}
+                {% if form.instance.pk%}
+                <p>existing material</p>
+                {% endif %}
+            </div>
+            <hr>
+            {% endfor %}
+            <button type="submit">save materials</button>
+        </form>
+        <a gref="{url 'course_materials' course.id %}">
+            back to materials
+        </a>
+    </body>
+</html>
