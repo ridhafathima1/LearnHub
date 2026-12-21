@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>course materials</title>
+    </head>
+    <body>
+        <h1>materials-{{course.title}}</h1>
+        {% if messages %}
+            {% for message in messages %}
+            <p>{{message}}</p>
+            {% endfor %}
+        {%endif%} 
+        {%for material in materials %}
+        <div>
+            <h3>{{material.title}}</h3>
+            <p>{{material.desscription}}</p>
+            <a href="{{material.file.url}}" target="_blank">
+               view material 
+            </a>
+        </div>   
+        <hr>
+        {%empty%}
+<p>no materials available </p>
+{%endfor%}
+<a href="{% url 'manage_materials' course.id %}">
+    manage materials
+</a>
+    </body>
+</html>
