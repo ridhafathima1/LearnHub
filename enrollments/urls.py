@@ -5,4 +5,9 @@ urlpatterns=[
          views.enroll_course,
          name='enroll_course'
     ),
+    path(
+    'manage/',
+    views.manage_enrollments,
+    name='manage_enrollments'
+),
 ]

@@ -1,8 +1,9 @@
-from django.shortcuts import redirect,get_object_or_404
-from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect,get_object_or_404,render
+from django.contrib.auth.decorators import login_required,permission_required
 from accounts.views import student_required
 from courses.models import Course
 from .models import Enrollment
+from django.http import HttpResponse
 @login_required
 @student_required
 def enroll_course(request,course_id):
@@ -12,3 +13,14 @@ def enroll_course(request,course_id):
         course=course
     )
     return redirect('student_dashboard')
+@login_required
+@permission_required(
+    'courses.can_manage_enrollments',
+    raise_exception=True
+)
+def manage_enrollments(request):
+    enrollments = Enrollment.objects.all()
+
+    return render(request, 'manage_enrollments.html', {
+        'enrollments': enrollments
+    })
