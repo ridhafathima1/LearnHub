@@ -9,3 +9,13 @@ class Courseform(forms.ModelForm):
         if len(title)<5:
             raise forms.ValidationError("course title mist contain atleast 5 characters")
         return title
+    def clean(self):
+        cleaned_data=super().clean()
+        title=cleaned_data.get('title')
+        description=cleaned_data.get('description')
+        if title and description:
+            if title.lower()==description.lower():
+                raise forms.ValidationError(
+                    "course title and description cannot be the same."
+                )
+            return cleaned_data
