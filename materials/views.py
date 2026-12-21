@@ -5,6 +5,7 @@ from .models import Learningmaterials
 from django.db import transaction
 from django.contrib import messages
 from .forms import materialFormset
+from django.http import HttpResponseForbidden
 @login_required
 def course_materials(request,course_id):
     course=get_object_or_404(Course,id=course_id)
@@ -18,7 +19,7 @@ def course_materials(request,course_id):
 def manage_materials(request,course_id):
     course=get_object_or_404(Course,id=course_id)
     if course.instructor != request.user:
-        return render(request,'403.html',status=403)
+        return HttpResponseForbidden("you cannot manage materials for another instructors course.")
     if request.method=='POST':
         formset=materialFormset(
             request.POST,
