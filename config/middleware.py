@@ -1,5 +1,6 @@
 from django.http import HttpResponseForbidden
 from django.http import HttpResponseNotAllowed
+from django.http import HttpResponse
 class RequestLoggingMiddleware:
     def __init__(self,get_response):
         self.get_response=get_response
@@ -41,3 +42,16 @@ class CustomHeaderMiddleware:
         response=self.get_respone(request)
         response['X-LearnHub']='custom Middleware Active'
         return response
+class ExceptionHandlingMiddleware:
+    def __init__(self,get_response):
+        self.get_response=get_response
+    def __call__(self,request):
+        try:
+            response=self.get_response(request)
+            return response
+        except Exception as e:
+            print("Exception occured:",e)
+            return HttpResponse(
+                "something went wrong please try again later.",
+                status=500
+            )

@@ -64,7 +64,7 @@ MIDDLEWARE = [
     'config.middleware.RequestMethodMiddleware',
     'config.middleware.RequestTimingMiddleware',
     'config.middleware.CustomHeaderMiddleware',
-]
+    'config.middleware.ExceptionHandlingMiddleware',
 ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
