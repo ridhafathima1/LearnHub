@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            create course
+        </title>
+    </head>
+    <body>
+        <h1>create new course</h1>
+        {% if messages %}
+        {% for message in messages%}
+        <p>{{message}}</p>
+        {% endfor %}
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit">create course</button>
+            </form>
+            <a href="{url 'course_list' %}">back to courses</a>
+    </body>
+</html>

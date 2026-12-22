@@ -1,8 +1,10 @@
 from django.http import HttpResponseForbidden
-from django.shortcuts import render,get_object_or_404
+from django.shortcuts import render,get_object_or_404,redirect
 from django.contrib.auth.decorators import permission_required
 from .models import Course
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from .forms import Courseform
 @login_required
 def course_list(request):
     courses=Course.objects.all()
@@ -22,4 +24,23 @@ def publish_course(request,id):
         return HttpResponseForbidden("you cannot publish this course")
     return render(request,'publish_course.html',{
         'course':course
+    })
+@login_required
+@permission_required('course.add_course',raise_exception=True)
+def create_course(request):
+    if request.method=='POST':
+        form=Courseform(request.POST)
+        if form.is_valid():
+            course=form.save(commit=False)
+            course.instructor=request.user
+            course.save()
+            messages.success(
+                request,
+                'course created succefully!'
+            )
+            return redirect('course_list')
+    else:
+        form=Courseform()
+    return render(request,'course_form.html',{
+        'form':form
     })
