@@ -34,4 +34,10 @@ class RequestTimingMiddleware:
         duration=end_time-start_time
         print(f"request processing time:{duration:4f}seconds")
         return response
-    
+class CustomHeaderMiddleware:
+    def __init__(self,get_response):
+        self.get_respone=get_response
+    def __call__(self,request):
+        response=self.get_respone(request)
+        response['X-LearnHub']='custom Middleware Active'
+        return response
