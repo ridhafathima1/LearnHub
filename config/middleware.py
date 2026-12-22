@@ -1,3 +1,4 @@
+from django.http import HttpResponseForbidden
 class RequestLoggingMiddleware:
     def __init__(self,get_response):
         self.get_response=get_response
@@ -5,3 +6,10 @@ class RequestLoggingMiddleware:
         print("requested URL:",request.path)
         response=self.get_response(request)
         return response
+class AuthenticationCheckMiddleware:
+    def __init__(self,get_response):
+        self.get_response=get_response
+    def __call__(self,request):
+        if request.path=='/admin/' and not request.user.is_authenticated:
+            return HttpResponseForbidden("you must login to access this page")
+        response=self.get_response(request)
