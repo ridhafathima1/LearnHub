@@ -61,6 +61,7 @@ MIDDLEWARE = [
     'config.middleware.RequestLoggingMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'config.middleware.AuthenticationCheckMiddleware',
+    'config.middleware.RequestMethodMiddleware',
 ]
 ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
