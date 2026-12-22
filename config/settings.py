@@ -59,6 +59,8 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'config.middleware.RequestLoggingMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'config.middleware.AuthenticationCheckMiddleware',
 ]
 ROOT_URLCONF = 'config.urls'
 TEMPLATES = [

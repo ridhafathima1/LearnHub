@@ -13,3 +13,4 @@ class AuthenticationCheckMiddleware:
         if request.path=='/admin/' and not request.user.is_authenticated:
             return HttpResponseForbidden("you must login to access this page")
         response=self.get_response(request)
+        return response
