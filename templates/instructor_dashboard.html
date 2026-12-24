@@ -1,17 +1,20 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>learnhub instructor dashboard</title>
-    </head>
-    <body>
-        <h1>welcome to instructor dashboard</h1>
-        <h2>instructor panel</h2>
-        <ul>
-            <li>manage my  courses</li>
-            <li>upload learning materials</li>
-            <li>view enrolled students</li>
-        </ul>
-        <a href="{% url 'logout' %}">logout</a>
-    </body>
-</html>
-
+{% extends 'base.html'%}
+{%bloc title%}
+instructor dashboard-learnhub
+{%endblock%}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class=card-body>
+            <h1 class="card-title">welcome to instructor dashboard</h1>
+            <h4 class="mt-4">instructor panel</h4>
+            <ul class="list-group-item">
+                <li class="list-group-item">
+                    manage my course
+                </li>
+                <li class="list-group-item">upload learning materials</li>
+                <li class="list-group-item">view enrolled students</li>
+            </ul>
+    </div>
+</div>
+{%endblock%}

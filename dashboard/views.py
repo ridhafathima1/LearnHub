@@ -8,9 +8,9 @@ def dashboard_redirect(request):
     if user.groups.filter(name='admin').exists():
         return redirect('admin_dashboard')
     elif user.groups.filter(name='instructor').exists():
-        return redirect('instructor_dashboard')
-    elif user.groups.filter(name='student').exists():
         return redirect('student_dashboard')
+    elif user.groups.filter(name='student').exists():
+        return redirect('instructor_dashboard')
     else:
         return redirect('login')
 @admin_required
