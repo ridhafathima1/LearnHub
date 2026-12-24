@@ -3,5 +3,10 @@
     <ul>
         <li><a href="{%url 'course_list'%}">Courses</a></li>
         <li><a href="{%url 'dashboard' %}">dashboard</a></li>
+        {% if perms.courses.add_course %}
+        <li>
+            <a href="{%url 'create_course' %}">create course</a>
+        </li>
+        {%endif%}
     </ul>
 </aside>

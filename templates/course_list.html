@@ -1,12 +1,9 @@
+{%extends 'base.html' %}
 {% block title %}
 available courses-learnhub
 {% endblock %}
 {% block content%}
 <h1>WELCOME TO LEARNHUB</h1>
-<form method="POST" action="{% url 'logout' %}">
-    {% csrf_token %}
-    <button type="submit">Logout</button>
-</form>
 <H2>Available courses</H2>
 {% for course in courses%}
 <h3>
@@ -15,7 +12,11 @@ available courses-learnhub
     </a>
 </h3>
 <p>{{course.description}}</p>
+{%if course.instructor == request.user%}
+<p>you are the instructor of this course.</p>
+{%else%}
 <p>Instructor: {{ course.instructor.username }}</p>
+{%endif%}
 {% empty %}
 <p>no courses available.</p>
 {%endfor%}
