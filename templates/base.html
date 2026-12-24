@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{%block title %}learnhub{%endblock%}</title>
+    </head>
+    <body>
+        <header>
+            <h1>learnhub</h1>
+        </header>
+        <nav>
+            <a href="{%url 'course_list'%}">courses</a>
+            <a href="{%url 'dashboard'%}">dashboard</a>
+            <a href="{%url 'logout'%}">Logout</a>
+        </nav>
+        <main>
+            {%block content %}
+            {% endblock%}
+        </main>
+        <footer>
+            <p>learnhub-online learning platform</p>
+        </footer>
+    </body>
+</html>

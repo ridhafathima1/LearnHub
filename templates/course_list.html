@@ -1,3 +1,7 @@
+{% block title %}
+available courses-learnhub
+{% endblock %}
+{% block content%}
 <h1>WELCOME TO LEARNHUB</h1>
 <form method="POST" action="{% url 'logout' %}">
     {% csrf_token %}
@@ -15,3 +19,5 @@
 {% empty %}
 <p>no courses available.</p>
 {%endfor%}
+{% endblock%}
+

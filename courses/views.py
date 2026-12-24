@@ -44,3 +44,5 @@ def create_course(request):
     return render(request,'course_form.html',{
         'form':form
     })
+def test_exception(request):
+    raise Exception("testing custom exception middleware")

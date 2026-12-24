@@ -43,11 +43,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'accounts',
     'courses',
     'enrollments',
     'materials',
     'dashboard',
+    'accounts.apps.AccountsConfig',
 ]
 
 MIDDLEWARE = [
@@ -65,6 +65,7 @@ MIDDLEWARE = [
     'config.middleware.RequestTimingMiddleware',
     'config.middleware.CustomHeaderMiddleware',
     'config.middleware.ExceptionHandlingMiddleware',
+]
 ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
