@@ -1,11 +1,13 @@
-<aside>
-    <h3>learnhub menu</h3>
-    <ul>
-        <li><a href="{%url 'course_list'%}">Courses</a></li>
-        <li><a href="{%url 'dashboard' %}">dashboard</a></li>
+<aside class="bg-light p-3 rounded">
+    <h3 class="mb-3">learnhub menu</h3>
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a class="nav-link" href="{%url 'course_list'%}">Courses</a></li>
+        <li class="nav-item">
+            <a  class="nav-link" href="{%url 'dashboard' %}">dashboard</a></li>
         {% if perms.courses.add_course %}
-        <li>
-            <a href="{%url 'create_course' %}">create course</a>
+        <li class="nav-item">
+            <a  class="nav-link" href="{%url 'create_course' %}">create course</a>
         </li>
         {%endif%}
     </ul>
