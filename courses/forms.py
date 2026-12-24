@@ -19,10 +19,10 @@ class Courseform(forms.ModelForm):
                     "course title and description cannot be the same."
                 )
             return cleaned_data
-def clean_description(self):
-    description=self.cleaned_data['description']
-    if len(description)<20:
-        raise forms.ValidationError(
-            "description must contain at least 20 characters."
-        )
-    return description
+    def clean_description(self):
+        description=self.cleaned_data['description']
+        if len(description)<20:
+            raise forms.ValidationError(
+                "description must contain at least 20 characters."
+            )
+        return description
