@@ -1,20 +1,28 @@
-<!DOCTYPE html>
-<html>
-    <head><title>
-        student dashboard
-    </title></head>
-    <body>
-        <h1>welcome to student dashboard</h1>
-        <h2>my enrolled courses</h2>
+{%extends 'base.html'%}
+{%block title %}student dashboard-learnhub{%endblock%}
+{%block content %}
+<div class="container mt-4">
+        <h1 class="mb-4">welcome to student dashboard</h1>
+        <h2 class="mb-3">my enrolled courses</h2>
+ <div class="row">
         {% for enrollment in enrollments %}
-        <div>
-            <h3>{{enrollment.course.title}}</h3>
-            <p>{{enrollment.course.description}}</p>
-            <p>instructor:{{enrollment.course.instructor}}</p>
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+            <h3 class="card-title">{{enrollment.course.title}}</h3>
+            <p class="card-text">{{enrollment.course.description}}</p>
+            <p class="text-muted">instructor:{{enrollment.course.instructor}}</p>
+        </div>
+        </div>
         </div>
         {%empty%}
+        <div classs="alert alert-info">
         <p>you haven't enrolled in any courses yet.</p>
+        </div>
+        </div>
         {%endfor%}
+        </div>
+        {%endblock%}
         <a href="{%url 'logout' %}">logout</a>
     </body>
 </html>
