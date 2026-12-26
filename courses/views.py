@@ -44,5 +44,22 @@ def create_course(request):
     return render(request,'course_form.html',{
         'form':form
     })
+@login_required
+@permission_required('courses.change_course',raise_exception=True)
+def update_course(request,id):
+    course=get_object_or_404(Course,id=id)
+    if course.instructor != request.user:
+        return HttpResponseForbidden("you cannot uodate this course")
+    if request.method == 'POST':
+        form=Courseform(request.POST,instance=course)
+        if form.is_valid():
+            form.save()
+            messages.success(request,'Course updated successfully!')
+            return redirect ('course_list')
+    else:
+        form=Courseform(instance=course)
+    return render(request,'course_form.html',{
+        'form':form
+    })
 def test_exception(request):
     raise Exception("testing custom exception middleware")
