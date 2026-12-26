@@ -13,7 +13,7 @@ def course_list(request):
     })
 @login_required
 def course_detail(request,id):
-    course=Course.objects.get(id=id)
+    course=get_object_or_404(Course,id=id)
     return render(request,'course_detail.html',{
         'course':course
     })
@@ -26,7 +26,7 @@ def publish_course(request,id):
         'course':course
     })
 @login_required
-@permission_required('course.add_course',raise_exception=True)
+@permission_required('courses.add_course',raise_exception=True)
 def create_course(request):
     if request.method=='POST':
         form=Courseform(request.POST)
