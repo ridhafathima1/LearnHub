@@ -61,5 +61,18 @@ def update_course(request,id):
     return render(request,'course_form.html',{
         'form':form
     })
+@login_required
+@permission_required('courses.delete_course',raise_exception=True)
+def delete_course(request,id):
+    course=get_object_or_404(Course,id=id)
+    if course.instructor != request.user:
+        return HttpResponseForbidden("you cannot delete this course")
+    if request.method=='POST':
+        course.delete()
+        messages.success(request,'Course deleted successfully!')
+        return redirect('course_list')
+    return render(request,'delete_course.html',{
+        'course':course
+    })
 def test_exception(request):
     raise Exception("testing custom exception middleware")
