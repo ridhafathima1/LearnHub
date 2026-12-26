@@ -7,6 +7,11 @@
         <h1>{{course.title}}</h1>
         <h2>course description</h2>
         <p>{{course.description}}</p>
+        {% if perms.courses.change_course and course.instructor == request.user %}
+        <a href="{%url 'update_course' course.id %}" class="btn btn-warning">
+            edit course
+        </a>
+        {%endif %}
         <h3>instructor</h3>
         <p>{{course.instructor}}</p>
         <form method="POST" action="{% url 'enroll_course' course.id%}">
