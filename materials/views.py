@@ -6,9 +6,22 @@ from django.db import transaction
 from django.contrib import messages
 from .forms import materialFormset
 from django.http import HttpResponseForbidden
+from enrollments.models import Enrollment
 @login_required
 def course_materials(request,course_id):
     course=get_object_or_404(Course,id=course_id)
+    is_instructor=course.instructor == request.user
+    is_admin=(
+        request.user.is_superuser or request.user.groups.filter(name='admin').exists()
+    )
+    is_enrolled=Enrollment.objects.filter(
+        student=request.user,
+        course=course
+    ).exists()
+    if not (is_instructor or is_admin or is_enrolled):
+        return HttpResponseForbidden(
+            "you must enroll in this course to acces its materials.")
+        
     materials=Learningmaterials.objects.filter(course=course)
     return render(request,'course_materials.html',{
         'course':course,
