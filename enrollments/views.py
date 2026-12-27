@@ -4,6 +4,7 @@ from accounts.views import student_required
 from courses.models import Course
 from .models import Enrollment
 from django.http import HttpResponse
+from django.contrib import messages
 @login_required
 @student_required
 def enroll_course(request,course_id):
@@ -12,6 +13,10 @@ def enroll_course(request,course_id):
         student=request.user,
         course=course
     )
+    if created:
+        messages.success(request,'succefully enrolled in this course!')
+    else:
+        messages.info(request,'you are enrolled in this course')
     return redirect('student_dashboard')
 @login_required
 @permission_required(
