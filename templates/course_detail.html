@@ -12,6 +12,11 @@
             edit course
         </a>
         {%endif %}
+        {%if perms.courses.delete_course and course.instructor == request.user%}
+        <a href="{% url 'delete_course' course.id %}" class="btn btn-danger">
+            delete course
+        </a>
+        {%endif%}
         <h3>instructor</h3>
         <p>{{course.instructor}}</p>
         <form method="POST" action="{% url 'enroll_course' course.id%}">
